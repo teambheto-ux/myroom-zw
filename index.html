@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyRoom ZW</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #183153;
+    }
+
+    header {
+      background: #1769aa;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    nav {
+      background: #104b7b;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 10px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 15px;
+    }
+
+    input, select, button {
+      padding: 12px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background: #16803c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .room {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 260px;
+      box-shadow: 0 2px 8px #ddd;
+    }
+
+    footer {
+      background: #104b7b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🏠 MyRoom ZW</h1>
+    <p>Your Next Home Is Just a Click Away</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#rooms">Find Rooms</a>
+    <a href="#subscribe">Subscriptions</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>Find Your Perfect Room in Zimbabwe</h2>
+    <p>Search for affordable accommodation near you.</p>
+
+    <select id="location">
+      <option value="">All Locations</option>
+      <option value="Mutare">Mutare</option>
+      <option value="Harare">Harare</option>
+      <option value="Bulawayo">Bulawayo</option>
+      <option value="Gweru">Gweru</option>
+    </select>
+
+    <input
+      type="number"
+      id="budget"
+      placeholder="Maximum rent (USD)"
+      min="0"
+    >
+
+    <button onclick="searchRooms()">Search Rooms</button>
+    <p id="message" role="status"></p>
+  </section>
+
+  <h2 id="rooms" style="text-align:center">
+    Available Rooms
+  </h2>
+
+  <div class="rooms">
+
+    <div class="room" data-location="Mutare" data-rent="80">
+      <h3>Room in Mutare</h3>
+      <p>📍 Chikanga, Mutare</p>
+      <p>💰 US$80 per month</p>
+      <p>⚡ Electricity available</p>
+      <p>Demo listing only</p>
+    </div>
+
+    <div class="room" data-location="Harare" data-rent="120">
+      <h3>Room in Harare</h3>
+      <p>📍 Avondale, Harare</p>
+      <p>💰 US$120 per month</p>
+      <p>🚿 Water available</p>
+      <p>Demo listing only</p>
+    </div>
+
+    <div class="room" data-location="Bulawayo" data-rent="90">
+      <h3>Room in Bulawayo</h3>
+      <p>📍 City Centre, Bulawayo</p>
+      <p>💰 US$90 per month</p>
+      <p>Demo listing only</p>
+    </div>
+
+  </div>
+
+  <section class="hero" id="subscribe">
+    <h2>Join MyRoom ZW</h2>
+
+    <p>🏠 Landlords: US$2 per month</p>
+    <p>👤 Tenants: US$1 per month</p>
+
+    <p>
+      Registration, room advertising and payment
+      features are coming in the next version.
+    </p>
+  </section>
+
+  <footer>
+    <p>MyRoom ZW | Find Rooms Across Zimbabwe</p>
+  </footer>
+
+  <script>
+    function searchRooms() {
+      const location = document.getElementById("location").value;
+      const budgetInput = document.getElementById("budget").value;
+      const budget = budgetInput === "" ? null : Number(budgetInput);
+
+      if (budget !== null && (!Number.isFinite(budget) || budget < 0)) {
+        document.getElementById("message").textContent =
+          "Please enter a valid maximum rent.";
+        return;
+      }
+
+      let count = 0;
+
+      document.querySelectorAll(".room").forEach(room => {
+        const matchesLocation =
+          !location || room.dataset.location === location;
+
+        const matchesBudget =
+          budget === null || Number(room.dataset.rent) <= budget;
+
+        const show = matchesLocation && matchesBudget;
+        room.hidden = !show;
+
+        if (show) count++;
+      });
+
+      document.getElementById("message").textContent =
+        count === 0
+          ? "No matching demo rooms found."
+          : count + " demo room(s) found.";
+    }
+  </script>
+
+</body>
+</html>
