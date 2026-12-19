@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advertise a Room - MyRoom ZW</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  margin: 0;
+}
+
+header {
+  background: #1769aa;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 500px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  background: green;
+  color: white;
+  padding: 15px;
+  border: none;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+#message {
+  color: green;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MyRoom ZW</h1>
+  <p>Advertise Your Available Room</p>
+</header>
+
+<main>
+
+<a href="index.html">Back to Home</a>
+
+<h2>Landlord Advertisement Form</h2>
+
+<p>Demo only. Do not enter private contact details.</p>
+
+<form id="roomForm">
+
+<label for="location">Location</label>
+<select id="location" required>
+  <option value="">Select Town</option>
+  <option>Mutare</option>
+  <option>Harare</option>
+  <option>Bulawayo</option>
+  <option>Gweru</option>
+</select>
+
+<label for="suburb">Suburb</label>
+<input id="suburb" type="text" required maxlength="80">
+
+<label for="type">Property Type</label>
+<select id="type" required>
+  <option value="">Select Type</option>
+  <option>Single Room</option>
+  <option>Cottage</option>
+  <option>Flat</option>
+  <option>House</option>
+</select>
+
+<label for="rent">Monthly Rent (USD)</label>
+<input id="rent" type="number" min="1" max="100000" required>
+
+<label for="description">Description</label>
+<textarea id="description" required maxlength="500"></textarea>
+
+<button type="submit">Save Demo Listing</button>
+
+</form>
+
+<p id="message" role="status"></p>
+
+</main>
+
+<script>
+document.getElementById("roomForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const listing = {
+      location: document.getElementById("location").value,
+      suburb: document.getElementById("suburb").value.trim(),
+      type: document.getElementById("type").value,
+      rent: Number(document.getElementById("rent").value),
+      description: document.getElementById("description").value.trim()
+    };
+
+    if (!listing.suburb || !listing.description ||
+        !Number.isFinite(listing.rent) ||
+        listing.rent < 1 || listing.rent > 100000) {
+      document.getElementById("message").textContent =
+        "Please enter valid room details.";
+      return;
+    }
+
+    try {
+      let rooms = JSON.parse(
+        localStorage.getItem("myroomDemoListings") || "[]"
+      );
+
+      if (!Array.isArray(rooms)) rooms = [];
+
+      rooms.push(listing);
+
+      localStorage.setItem(
+        "myroomDemoListings",
+        JSON.stringify(rooms)
+      );
+
+      document.getElementById("message").textContent =
+        "Demo listing saved successfully!";
+
+      this.reset();
+    } catch (error) {
+      document.getElementById("message").textContent =
+        "Unable to save. Check your browser settings.";
+    }
+  }
+);
+</script>
+
+</body>
+</html>
